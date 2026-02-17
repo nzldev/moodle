@@ -1,0 +1,71 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: ${COMPOSE_PROJECT_NAME:-moodle}_db
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-file-format=Barracuda
+      - --innodb-file-per-table=1
+      - --innodb-large-prefix=1
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpass}
+      MARIADB_DATABASE: ${DB_NAME:-moodle}
+      MARIADB_USER: ${DB_USER:-moodle}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-moodlepass}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u${DB_USER:-moodle} -p${DB_PASSWORD:-moodlepass} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ${COMPOSE_PROJECT_NAME:-moodle}_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    user: "0:0"
+    entrypoint: ["/usr/local/bin/moodle-entrypoint.sh"]
+    command: ["apache2-foreground"]
+    ports:
+      - "${MOODLE_HTTP_PORT:-8080}:80"
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./:/var/www/html
+      - moodledata:/var/www/moodledata
+
+  cron:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: ${COMPOSE_PROJECT_NAME:-moodle}_cron
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+    user: "0:0"
+    entrypoint: ["/usr/local/bin/moodle-entrypoint.sh"]
+    command:
+      - /bin/bash
+      - -lc
+      - while true; do php /var/www/html/admin/cli/cron.php || true; sleep 60; done
+    environment:
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./:/var/www/html
+      - moodledata:/var/www/moodledata
+
+volumes:
+  db_data:
+  moodledata:
