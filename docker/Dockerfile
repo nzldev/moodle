@@ -32,6 +32,12 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
 RUN a2enmod rewrite headers expires \
     && sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf /etc/apache2/apache2.conf
 
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+
+# Suppress AH00558 in containerized/local environments.
+RUN printf "ServerName localhost\n" > /etc/apache2/conf-available/servername.conf \
+    && a2enconf servername
+
 COPY docker/php/custom.ini /usr/local/etc/php/conf.d/zz-moodle.ini
 COPY docker/entrypoint.sh /usr/local/bin/moodle-entrypoint.sh
 

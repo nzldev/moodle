@@ -1,0 +1,371 @@
+// SkillUp theme foundation.
+$skillup-primary: if(global-variable-exists(skillup-primary), $skillup-primary, #1b630b);
+$skillup-secondary: if(global-variable-exists(skillup-secondary), $skillup-secondary, #270b63);
+$skillup-accent: if(global-variable-exists(skillup-accent), $skillup-accent, #630b47);
+$skillup-surface-soft: if(global-variable-exists(skillup-surface-soft), $skillup-surface-soft, #ecfce8);
+
+:root {
+  --skillup-primary: #{$skillup-primary};
+  --skillup-secondary: #{$skillup-secondary};
+  --skillup-accent: #{$skillup-accent};
+  --skillup-surface-soft: #{$skillup-surface-soft};
+  --skillup-text: #1f2937;
+  --skillup-muted: #5b6472;
+}
+
+body {
+  color: var(--skillup-text);
+  background: linear-gradient(180deg, #f6fff3 0%, #edf8e8 100%);
+}
+
+/* Header / Navigation */
+.navbar.fixed-top {
+  background: linear-gradient(95deg, var(--skillup-secondary) 0%, var(--skillup-primary) 62%, var(--skillup-accent) 100%) !important;
+  box-shadow: 0 8px 22px rgba(17, 20, 39, 0.22);
+}
+
+.navbar.fixed-top .navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar.fixed-top .navbar-brand::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: url('/theme/skillup/pix/skillup-logo.svg') center center / contain no-repeat;
+  flex: 0 0 30px;
+}
+
+/* Only top-level nav links are white; dropdown links remain readable. */
+.navbar.fixed-top .primary-navigation .navigation .nav-link,
+.navbar.fixed-top .moremenu .nav-link,
+.navbar.fixed-top .usermenu .dropdown-toggle,
+.navbar.fixed-top .langmenu .dropdown-toggle {
+  color: #f8fbff !important;
+}
+
+.navbar.fixed-top .primary-navigation .navigation .nav-link:hover,
+.navbar.fixed-top .moremenu .nav-link:hover,
+.navbar.fixed-top .usermenu .dropdown-toggle:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+
+/* Dropdown readability fix (white-on-white bug). */
+.navbar.fixed-top .dropdown-menu {
+  background: #ffffff;
+  border: 1px solid #dbe4ee;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+}
+
+.navbar.fixed-top .dropdown-menu .dropdown-item,
+.navbar.fixed-top .dropdown-menu .dropdown-item-text,
+.navbar.fixed-top .dropdown-menu a {
+  color: #1f2937 !important;
+}
+
+.navbar.fixed-top .dropdown-menu .dropdown-item:hover,
+.navbar.fixed-top .dropdown-menu .dropdown-item:focus {
+  background: #ecfce8;
+  color: #163a11 !important;
+}
+
+.navbar.fixed-top .dropdown-menu .dropdown-item.active,
+.navbar.fixed-top .dropdown-menu .dropdown-item:active {
+  background: #ecfce8;
+  color: #163a11 !important;
+}
+
+/* Admin shell */
+.skillup-layout-admin {
+  #region-main {
+    background: #fff;
+    border: 1px solid #d5e6ce;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(20, 62, 25, 0.08);
+    padding: 1.25rem;
+  }
+
+  .secondary-navigation {
+    background: #fff;
+    border: 1px solid #d5e6ce;
+    border-radius: 12px;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .secondary-navigation .nav-tabs {
+    border-bottom: 0;
+  }
+
+  .secondary-navigation .nav-link {
+    border-radius: 8px;
+    color: #556070;
+    font-weight: 600;
+  }
+
+  .secondary-navigation .nav-link.active {
+    background: var(--skillup-surface-soft);
+    color: var(--skillup-secondary);
+  }
+
+  .card,
+  .generalbox,
+  .settingsform,
+  .admintable,
+  table.generaltable {
+    border-radius: 12px;
+    border: 1px solid #d5e6ce;
+    box-shadow: 0 6px 18px rgba(20, 62, 25, 0.06);
+  }
+
+  .form-control,
+  select,
+  textarea,
+  .custom-select {
+    border-radius: 10px;
+    border: 1px solid #d5e6ce;
+    min-height: 40px;
+  }
+
+  .form-control:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--skillup-primary);
+    box-shadow: 0 0 0 0.2rem rgba(27, 99, 11, 0.14);
+  }
+
+  .btn-primary,
+  input[type=submit],
+  .singlebutton .btn {
+    border-radius: 10px;
+    font-weight: 700;
+    background: var(--skillup-primary);
+    border-color: var(--skillup-primary);
+  }
+
+  .btn-primary:hover,
+  input[type=submit]:hover,
+  .singlebutton .btn:hover {
+    background: #155008;
+    border-color: #155008;
+  }
+
+  #nav-drawer .list-group-item {
+    border-radius: 9px;
+    margin: 0.12rem 0.45rem;
+  }
+
+  #nav-drawer .list-group-item.active {
+    background: linear-gradient(90deg, #1b630b 0%, #2d7c18 100%);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+/* Frontend shell */
+.skillup-layout-frontend {
+  .navbar.fixed-top .navbar-brand {
+    color: transparent !important;
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+    width: 171px;
+    min-width: 171px;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .navbar.fixed-top .navbar-brand::before {
+    width: 171px;
+    height: 48px;
+    flex: 0 0 171px;
+  }
+
+  #region-main {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(17, 24, 39, 0.06);
+  }
+
+  .card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.05);
+  }
+
+  #nav-drawer .list-group-item {
+    border-radius: 9px;
+    margin: 0.12rem 0.45rem;
+  }
+
+  #nav-drawer .list-group-item.active {
+    background: linear-gradient(90deg, #270b63 0%, #3f1497 100%);
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+/* Professional Login + Signup Experience */
+.pagelayout-login,
+.pagelayout-login body {
+  background:
+    radial-gradient(1200px 500px at -10% -30%, rgba(39, 11, 99, 0.35), transparent 60%),
+    radial-gradient(1100px 500px at 115% 120%, rgba(99, 11, 71, 0.25), transparent 58%),
+    linear-gradient(155deg, #0f1324 0%, #1e2240 43%, #1b630b 100%);
+}
+
+.pagelayout-login #page {
+  background: transparent !important;
+  min-height: calc(100vh - 40px);
+}
+
+.pagelayout-login .login-wrapper {
+  max-width: 1120px;
+  margin: 2.5rem auto;
+  display: grid;
+  grid-template-columns: minmax(360px, 1.1fr) minmax(360px, 1fr);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.pagelayout-login .login-wrapper::before {
+  content: "SkillUp LMS\A Enterprise Learning Platform";
+  white-space: pre-line;
+  display: flex;
+  align-items: flex-end;
+  padding: 2.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  font-size: clamp(1.15rem, 1.5vw, 1.6rem);
+  color: #f8fbff;
+  background:
+    linear-gradient(150deg, rgba(39, 11, 99, 0.92) 0%, rgba(27, 99, 11, 0.88) 58%, rgba(99, 11, 71, 0.88) 100%),
+    url('/theme/skillup/pix/skillup-logo.svg') no-repeat 2rem 2rem / 86px 86px;
+}
+
+.pagelayout-login .login-container {
+  background: #ffffff;
+  padding: clamp(1.2rem, 2vw, 2rem);
+}
+
+.pagelayout-login #region-main {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.pagelayout-login .loginform,
+.pagelayout-login form,
+.pagelayout-login .mform {
+  background: transparent;
+}
+
+.pagelayout-login .card,
+.pagelayout-login .login-container .card-body,
+.pagelayout-login #region-main-box .card,
+.pagelayout-login #region-main .card {
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.pagelayout-login input.form-control,
+.pagelayout-login select,
+.pagelayout-login textarea {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid #cfd8e3;
+}
+
+.pagelayout-login input.form-control:focus,
+.pagelayout-login select:focus,
+.pagelayout-login textarea:focus {
+  border-color: var(--skillup-primary);
+  box-shadow: 0 0 0 0.2rem rgba(27, 99, 11, 0.14);
+}
+
+.pagelayout-login .btn-primary,
+.pagelayout-login #loginbtn,
+.pagelayout-login input[type=submit] {
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #1b630b 0%, #2b7f16 100%);
+  border-color: #1b630b;
+}
+
+.pagelayout-login .btn-primary:hover,
+.pagelayout-login #loginbtn:hover,
+.pagelayout-login input[type=submit]:hover {
+  background: linear-gradient(90deg, #155008 0%, #236912 100%);
+  border-color: #155008;
+}
+
+.pagelayout-login a {
+  color: #1f5f11;
+  font-weight: 600;
+}
+
+.pagelayout-login a:hover {
+  color: #144409;
+}
+
+/* Signup page also uses pagelayout-login, so keep forms clean and wide. */
+#page-login-signup .login-wrapper,
+#page-login-verify_age_location .login-wrapper,
+#page-login-digital_minor .login-wrapper {
+  grid-template-columns: minmax(320px, 0.95fr) minmax(520px, 1.25fr);
+}
+
+#page-login-signup .fdescription,
+#page-login-signup .form-description {
+  color: var(--skillup-muted);
+}
+
+#page-login-signup .mform .form-group,
+#page-login-signup .fitem {
+  margin-bottom: 0.7rem;
+}
+
+@media (max-width: 992px) {
+  .skillup-layout-admin #region-main,
+  .skillup-layout-frontend #region-main {
+    padding: 0.85rem;
+  }
+
+  .skillup-layout-admin .btn,
+  .skillup-layout-admin input[type=submit] {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+
+  .pagelayout-login .login-wrapper {
+    grid-template-columns: 1fr;
+    margin: 1rem auto;
+  }
+
+  .pagelayout-login .login-wrapper::before {
+    min-height: 170px;
+    align-items: flex-end;
+    padding: 1.2rem;
+    background-size: 64px 64px;
+    background-position: 1.2rem 1rem;
+    font-size: 1.05rem;
+  }
+
+  .navbar.fixed-top .navbar-brand::before {
+    width: 128px;
+    height: 36px;
+    flex-basis: 128px;
+  }
+}

@@ -108,9 +108,6 @@
             "customlink",
             "matrix"
         ],
-        "contenttype": [
-            "h5p"
-        ],
         "coursereport": [],
         "customfield": [
             "checkbox",
@@ -191,7 +188,6 @@
             "algebra",
             "codehighlighter",
             "data",
-            "displayh5p",
             "emailprotect",
             "emoticon",
             "glossary",
@@ -237,9 +233,7 @@
             "guide",
             "rubric"
         ],
-        "h5plib": [
-            "v127"
-        ],
+        
         "local": [],
         "logstore": [
             "database",
@@ -281,7 +275,6 @@
             "folder",
             "forum",
             "glossary",
-            "h5pactivity",
             "imscp",
             "label",
             "lesson",
@@ -461,7 +454,6 @@
             "aiplacement",
             "autosave",
             "equation",
-            "h5p",
             "html",
             "link",
             "media",
@@ -551,7 +543,6 @@
             "emoticon",
             "equation",
             "fontcolor",
-            "h5p",
             "html",
             "image",
             "indent",
@@ -609,10 +600,7 @@
             "censor",
             "tidy"
         ],
-        "h5plib": [
-            "v124",
-            "v126"
-        ],
+       
         "logstore": [
             "legacy"
         ],

@@ -24,10 +24,11 @@ http://localhost:8080
 
 If you changed `MOODLE_HTTP_PORT`, use that port.
 
-Use these values in the installer:
+Database settings are auto-written to `config.php` from `.env` defaults when missing.
+If you run installer manually, use:
 
 - Database type: `MariaDB`
-- Database host: `db`
+- Database host: value of `DB_HOST` (default `db`)
 - Database name: value of `DB_NAME`
 - Database user: value of `DB_USER`
 - Database password: value of `DB_PASSWORD`

@@ -42,7 +42,6 @@
         "contenttype": "public/contentbank/contenttype",
         "theme": "public/theme",
         "local": "public/local",
-        "h5plib": "public/h5p/h5plib",
         "paygw": "public/payment/gateway",
         "smsgateway": "public/sms/gateway"
     },
@@ -91,7 +90,6 @@
         "group": "public/group",
         "help": null,
         "hub": null,
-        "h5p": "public/h5p",
         "imscc": null,
         "install": null,
         "iso6392": null,
